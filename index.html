@@ -1341,7 +1341,14 @@ const MESI = [
   {
     nome: "Ottobre",
     numero: "09",
-    matches: []
+    matches: [
+      { id: "ott-1", gameL: "Ace Combat 8: Wings of Theve", dataL: "2 ottobre 2026", playerL: "Renkas", sceltaG: "L",
+        gameR: "Judas", playerR: "Sakrem" },
+      { id: "ott-2", gameL: "Tomb Raider: Legacy of Atlantis", playerL: "Payload",
+        gameR: "Saros", dataR: "30 aprile 2026", playerR: "Metello", sceltaG: "R" },
+      { id: "ott-3", gameL: "Half-Life 3", playerL: "Rhaab", sceltaG: "L",
+        gameR: "Nioh 3", dataR: "6 febbraio 2026", playerR: "Sirian" },
+    ]
   },
   {
     nome: "Novembre",
@@ -2242,6 +2249,8 @@ function setupSnapScrollNav(){
   window.addEventListener('keydown', (e) => {
     const nextKeys = ['ArrowDown', 'ArrowRight', 'PageDown'];
     const prevKeys = ['ArrowUp', 'ArrowLeft', 'PageUp'];
+    // Mentre si scrive un voto le frecce muovono il cursore, non i mesi.
+    if(e.target.tagName === 'INPUT') return;
     if(nextKeys.includes(e.key) || prevKeys.includes(e.key)){
       e.preventDefault();
       if(navLocked) return;
