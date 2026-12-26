@@ -204,6 +204,7 @@
   }
 
   .match{
+    position: relative;
     display:grid;
     grid-template-columns: 1fr 4.625em 1fr;
     align-items:stretch;
@@ -259,14 +260,14 @@
   }
 
   /* ---------- VOTO SULLA SCHEDA ----------
-     Sul lato interno (verso il VS), all'altezza del titolo. round() tiene
+     Fuori dalla fascetta, oltre la copertina, a metà altezza. round() tiene
      le misure su multipli di 5px a qualunque larghezza. */
   .card-score{
     position: absolute;
-    top: 2.25em;
+    top: 2.575em;
     width: 3.7em;
     height: 1.85em;
-    top: round(2.25em, 5px);
+    top: round(2.575em, 5px);
     width: round(3.7em, 5px);
     height: round(1.85em, 5px);
     z-index: 2;
@@ -284,8 +285,15 @@
     pointer-events: none;
   }
   .card-score:empty{ display: none; }
-  .slot.left .card-score{ right: 0.875em; right: round(0.875em, 5px); }
-  .slot.right .card-score{ left: 0.875em; left: round(0.875em, 5px); }
+  .card-score.left{ right: calc(100% + 0.5em); right: calc(100% + round(0.5em, 5px)); }
+  .card-score.right{ left: calc(100% + 0.5em); left: calc(100% + round(0.5em, 5px)); }
+  /* Su Android le schede occupano quasi tutto lo schermo: si stringono
+     per lasciare ai lati il posto del voto. */
+  .is-android .matches{ margin: 0 3.5em; }
+  .is-android .match{ grid-template-columns: 1fr 3em 1fr; }
+  .is-android .vs-inner{ transform: scale(0.65); }
+  .is-android .slot-content{ padding-left: 1em; padding-right: 1em; }
+  .is-android .cover{ width: 3.5em; }
 
   /* ---------- POPUP GIOCO ---------- */
   .game-modal-backdrop{
@@ -1441,7 +1449,6 @@ function buildMatchRow(m, matchesEl){
             ${m.postponedL ? '<span class="postponed-tag">rinviato</span>' : ''}
             ${m.sceltaG === 'L' ? '<span class="choice-g-label">Scelta di G</span>' : ''}
             <div class="game-title">${gameTitleHTML(m.gameLShort || m.gameL, m.gameLUrl)}</div>
-            ${m.postponedL ? '' : `<div class="card-score">${m.voteL || ''}</div>`}
             ${playerRowHTML(m.playerL, 'left-tag', m.winnerL, m.dashDarkL)}
           </div>
         </div>
@@ -1451,11 +1458,12 @@ function buildMatchRow(m, matchesEl){
             ${m.postponedR ? '<span class="postponed-tag">rinviato</span>' : ''}
             ${m.sceltaG === 'R' ? '<span class="choice-g-label">Scelta di G</span>' : ''}
             <div class="game-title">${gameTitleHTML(m.gameRShort || m.gameR, m.gameRUrl)}</div>
-            ${m.postponedR ? '' : `<div class="card-score">${m.voteR || ''}</div>`}
             ${playerRowHTML(m.playerR, 'right-tag', m.winnerR, m.dashDarkR)}
           </div>
           <div class="cover"${coverStyle(m.imgR, m.imgRPos, m.imgRScale)}></div>
         </div>
+        <div class="card-score left">${m.postponedL ? '' : (m.voteL || '')}</div>
+        <div class="card-score right">${m.postponedR ? '' : (m.voteR || '')}</div>
       `;
       // Le striscette sono cliccabili (mouse e dito), tranne quelle rinviate.
       const slotLeft = row.querySelector('.slot.left');
@@ -1812,8 +1820,8 @@ function sanitizeVoteInput(raw){
 }
 
 function updateCardScore(matchId, side, val){
-  const slot = side === 'L' ? '.slot.left' : '.slot.right';
-  const el = document.querySelector(`.match[data-match-id="${matchId}"] ${slot} .card-score`);
+  const cls = side === 'L' ? '.left' : '.right';
+  const el = document.querySelector(`.match[data-match-id="${matchId}"] > .card-score${cls}`);
   if(el) el.textContent = val || '';
 }
 
@@ -1925,7 +1933,8 @@ window.addEventListener('keydown', (e) => {
    un file piccolo e semplice, non riscrivere l'HTML intero.
 
    Al caricamento si legge winners.json. Ogni voto o dichiarazione
-   viene mandato al Worker Cloudflare, che aggiorna il file su GitHub.
+   viene mandato al Worker Cloudflare, che lo salva nel suo database (D1).
+   winners.json resta solo come ripiego se il Worker non risponde.
    La bozza in localStorage serve solo se il file non e raggiungibile.
    ============================================================ */
 
@@ -1984,8 +1993,7 @@ const winnersState = {};
 
 async function loadWinners(){
   let remote = null;
-  // Prima il Worker (dato aggiornato all'istante), poi il file pubblicato da
-  // GitHub Pages, che resta indietro di circa un minuto dopo un salvataggio.
+  // Prima il Worker (i dati veri), poi il vecchio file come ripiego.
   for(const url of [SYNC_WORKER_URL, 'winners.json']){
     try{
       const res = await fetch(url, { cache: 'no-store' });
@@ -2060,16 +2068,15 @@ function persistMatchState(matchId, toastText){
 
   showAdminToast(toastText);
 
-  // Sincronizzazione remota reale: il Worker scrive su winners.json usando
-  // il token GitHub (mai esposto qui). Il salvataggio in locale sopra resta
-  // comunque valido subito, indipendentemente dall'esito di questa chiamata.
+  // Salvataggio condiviso: il Worker scrive nel suo database. La copia locale
+  // qui sopra resta valida subito, qualunque sia l'esito della chiamata.
   fetch(SYNC_WORKER_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ matchId, entry: isEmpty ? null : entry })
   }).then(res => {
     if(res.ok){
-      showAdminToast(toastText + ' Sincronizzato su GitHub.');
+      showAdminToast(toastText + ' Salvato per tutti.');
     } else {
       showAdminToast(toastText + ' (salvato in locale, ma la sincronizzazione remota e fallita: riprova piu tardi)');
     }
