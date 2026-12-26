@@ -1246,11 +1246,11 @@ const MESI = [
     nome: "Febbraio",
     numero: "01",
     matches: [
-      { id: "feb-1", gameL: "Fable", postponedL: true, imgL: IMG_FABLE, playerL: "Metello",
+      { id: "feb-1", gameL: "Fable", postponedDateL: "Febbraio 2027", postponedL: true, imgL: IMG_FABLE, playerL: "Metello",
         gameR: "Resident Evil Requiem", imgR: IMG_RE_REQUIEM, imgRPos: "70% 35%", dataR: "27 febbraio 2026", winnerR: true, playerR: "Renkas", dashDarkR: true, sceltaG: "R" },
       { id: "feb-2", gameL: "Pao Pao",  imgL: IMG_PAO_PAO, imgLPos: "0% 45%",  playerL: "Sirian",
         gameR: "Reanimal", imgR: IMG_REANIMAL, imgRPos: "56% 50%", imgRScale: 1.15, dataR: "13 febbraio 2026", playerR: "Payload", sceltaG: "R" },
-      { id: "feb-3", gameL: "Code Vein 2", imgL: IMG_CODE_VEIN_2, imgLPos: "68% 40%", imgModalL: IMG_CODE_VEIN_2_MODAL, imgModalLPos: "50% 30%", dataL: "30 gennaio 2026", playerL: "Sakrem", sceltaG: "L",
+      { id: "feb-3", gameL: "Code Vein II", imgL: IMG_CODE_VEIN_2, imgLPos: "68% 40%", imgModalL: IMG_CODE_VEIN_2_MODAL, imgModalLPos: "50% 30%", dataL: "30 gennaio 2026", playerL: "Sakrem", sceltaG: "L",
         gameR: "Arknights: Endfield", imgR: IMG_ARKNIGHTS_ENDFIELD, imgRPos: "50% 50%", imgModalR: IMG_ARKNIGHTS_ENDFIELD_MODAL, imgModalRPos: "50% 35%", dataR: "22 gennaio 2026", playerR: "Rhaab" },
     ]
   },
@@ -1258,7 +1258,7 @@ const MESI = [
     nome: "Marzo",
     numero: "02",
     matches: [
-      { id: "mar-1", gameL: "Lords of the Fallen 2", imgL: IMG_LORDS_FALLEN_2, imgLPos: "65% 45%", postponedL: true, playerL: "Sakrem", sceltaG: "L",
+      { id: "mar-1", gameL: "Lords of the Fallen II", postponedDateL: "29 aprile 2027", imgL: IMG_LORDS_FALLEN_2, imgLPos: "65% 45%", postponedL: true, playerL: "Sakrem", sceltaG: "L",
         gameR: "Pax Autocratica", imgR: IMG_PAX_AUTOCRATICA, imgRPos: "74% 45%", imgModalR: IMG_PAX_AUTOCRATICA_MODAL, imgModalRPos: "60% 40%", playerR: "Sirian" },
       { id: "mar-2", gameL: "Marvel's Wolverine", imgL: IMG_WOLVERINE_NEW, imgLPos: "50% 50%", imgModalL: IMG_WOLVERINE_MODAL, imgModalLPos: "50% 30%", playerL: "Metello",
         gameR: "Monster Hunter Stories 3", imgR: IMG_MONSTER_HUNTER_STORIES_3, imgRPos: "50% 50%", dataR: "13 marzo 2026", playerR: "Rhaab", sceltaG: "R" },
@@ -1271,11 +1271,11 @@ const MESI = [
     numero: "03",
     matches: [
       { id: "apr-1", gameL: "Stonemachia", imgL: IMG_STONEMACHIA, imgLPos: "50% 50%", imgModalL: IMG_STONEMACHIA_MODAL, imgModalLPos: "50% 40%", dataL: "26 maggio 2026", playerL: "Sakrem", sceltaG: "L",
-        gameR: "Planet of Lana 2", imgR: IMG_PLANET_LANA_2, imgRPos: "50% 50%", dataR: "5 marzo 2026", playerR: "Payload" },
+        gameR: "Planet of Lana II", imgR: IMG_PLANET_LANA_2, imgRPos: "50% 50%", dataR: "5 marzo 2026", playerR: "Payload" },
       { id: "apr-2", gameL: "Mario Tennis Fever", imgL: IMG_MARIO_TENNIS_FEVER, imgLPos: "50% 50%", imgModalL: IMG_MARIO_TENNIS_FEVER_MODAL, imgModalLPos: "50% 40%", dataL: "12 febbraio 2026", playerL: "Rhaab",
         gameR: "Pokémon Champions", imgR: IMG_POKEMON_CHAMPIONS, imgRPos: "57% 50%", dataR: "8 aprile 2026", playerR: "Renkas" },
       { id: "apr-3", gameL: "Subnautica 2", imgL: IMG_SUBNAUTICA_2_STRIP, imgLPos: "50% 50%", imgModalL: IMG_SUBNAUTICA_2_MODAL, imgModalLPos: "50% 40%", playerL: "Sirian", sceltaG: "L",
-        gameR: "FC 27", imgR: IMG_FC_27, imgRPos: "50% 50%", playerR: "Metello" },
+        gameR: "EA Sports FC 27", imgR: IMG_FC_27, imgRPos: "50% 50%", playerR: "Metello" },
     ]
   },
   {
@@ -1285,21 +1285,21 @@ const MESI = [
       { id: "mag-1", gameL: "Valor Mortis", imgL: IMG_VALOR_MORTIS_STRIP, imgLPos: "50% 15%", imgModalL: IMG_VALOR_MORTIS_MODAL, imgModalLPos: "50% 40%", playerL: "Sakrem", sceltaG: "L",
         gameR: "High on Life 2", imgR: IMG_HIGH_ON_LIFE_2, imgRPos: "75% 45%", imgModalR: IMG_HIGH_ON_LIFE_2_MODAL, imgModalRPos: "50% 40%", dataR: "13 febbraio 2026", playerR: "Renkas" },
       { id: "mag-2", gameL: "Mouse: P.I. for Hire", imgL: IMG_MOUSE_PI_FOR_HIRE, imgLPos: "46% 50%", dataL: "16 aprile 2026", playerL: "Metello", sceltaG: "L",
-        gameR: "Halo Combat Evolved Remake", imgR: IMG_HALO_REMAKE, imgRPos: "60% 50%", playerR: "Payload" },
-      { id: "mag-3", gameL: "GTA 6", imgL: IMG_GTA6, imgLPos: "50% 50%", imgModalL: IMG_GTA6_MODAL, imgModalLPos: "50% 40%", playerL: "Sirian",
-        gameR: "Atomic Heart 2", imgR: IMG_ATOMIC_HEART_2, imgRPos: "50% 50%", playerR: "Rhaab", sceltaG: "R" },
+        gameR: "Halo: Campaign Evolved", imgR: IMG_HALO_REMAKE, imgRPos: "60% 50%", playerR: "Payload" },
+      { id: "mag-3", gameL: "Grand Theft Auto VI", imgL: IMG_GTA6, imgLPos: "50% 50%", imgModalL: IMG_GTA6_MODAL, imgModalLPos: "50% 40%", playerL: "Sirian",
+        gameR: "Atomic Heart 2", postponedR: true, imgR: IMG_ATOMIC_HEART_2, imgRPos: "50% 50%", playerR: "Rhaab", sceltaG: "R" },
     ]
   },
   {
     nome: "Giugno",
     numero: "05",
     matches: [
-      { id: "giu-1", gameL: "Marvel 1943", imgL: IMG_MARVEL_1943, imgLPos: "50% 50%", playerL: "Sirian",
-        gameR: "The Duskbloods", imgR: IMG_DUSKBLOODS_NEW, imgRPos: "40% 40%", imgModalR: IMG_DUSKBLOODS_MODAL, imgModalRPos: "50% 40%", playerR: "Renkas", sceltaG: "R" },
+      { id: "giu-1", gameL: "Marvel 1943: Rise of Hydra", postponedL: true, postponedDateL: "2027", imgL: IMG_MARVEL_1943, imgLPos: "50% 50%", playerL: "Sirian",
+        gameR: "The Duskbloods", postponedR: true, postponedDateR: "18 marzo 2027", imgR: IMG_DUSKBLOODS_NEW, imgRPos: "40% 40%", imgModalR: IMG_DUSKBLOODS_MODAL, imgModalRPos: "50% 40%", playerR: "Renkas", sceltaG: "R" },
       { id: "giu-2", gameL: "Subliminal", imgL: IMG_SUBLIMINAL, imgLPos: "50% 50%", playerL: "Rhaab",
         gameR: "Replaced", imgR: IMG_REPLACED, imgRPos: "70% 40%", dataR: "14 aprile 2026", playerR: "Payload", sceltaG: "R" },
       { id: "giu-3", gameL: "Dragon Quest VII: Reimagined", imgL: IMG_DRAGON_QUEST_7, imgLPos: "97% 45%", dataL: "5 febbraio 2026", playerL: "Metello", sceltaG: "L",
-        gameR: "Tides of Annihilation", imgR: IMG_TIDES_ANNIHILATION, imgRPos: "50% 50%", playerR: "Sakrem" },
+        gameR: "Tides of Annihilation", postponedR: true, imgR: IMG_TIDES_ANNIHILATION, imgRPos: "50% 50%", playerR: "Sakrem" },
     ]
   },
   {
@@ -1311,19 +1311,19 @@ const MESI = [
       { id: "lug-2", gameL: "Slay the Spire 2", imgL: IMG_SLAY_THE_SPIRE_2, imgLPos: "45% 50%", playerL: "Payload",
         gameR: "Pragmata", imgR: IMG_PRAGMATA, imgRPos: "50% 50%", dataR: "17 aprile 2026", playerR: "Sirian", sceltaG: "R" },
       { id: "lug-3", gameL: "Neverness To Everness", gameLUrl: "https://nte.perfectworld.com/intermed/mktkol/en/index.html", imgL: IMG_NTE, imgLPos: "0% 50%", imgModalL: IMG_NTE_MODAL, imgModalLPos: "50% 40%", dataL: "29 aprile 2026", playerL: "Rhaab",
-        gameR: "Mortal Shell 2", imgR: IMG_MORTAL_SHELL_2, imgRPos: "50% 50%", imgModalR: IMG_MORTAL_SHELL_2_MODAL, imgModalRPos: "50% 30%", playerR: "Sakrem", sceltaG: "R" },
+        gameR: "Mortal Shell II", imgR: IMG_MORTAL_SHELL_2, imgRPos: "50% 50%", imgModalR: IMG_MORTAL_SHELL_2_MODAL, imgModalRPos: "50% 30%", playerR: "Sakrem", sceltaG: "R" },
     ]
   },
   {
     nome: "Agosto",
     numero: "07",
     matches: [
-      { id: "ago-1", gameL: "Yakuza Kiwami", imgL: IMG_YAKUZA_KIWAMI, imgLPos: "72% 50%", imgModalL: IMG_YAKUZA_KIWAMI_MODAL, imgModalLPos: "50% 40%", playerL: "Sirian", sceltaG: "L",
+      { id: "ago-1", gameL: "Yakuza Kiwami 3 & Dark Ties", imgL: IMG_YAKUZA_KIWAMI, imgLPos: "72% 50%", imgModalL: IMG_YAKUZA_KIWAMI_MODAL, imgModalLPos: "50% 40%", playerL: "Sirian", sceltaG: "L",
         gameR: "Crimson Desert", imgR: IMG_CRIMSON_DESERT, imgRPos: "50% 50%", dataR: "19 marzo 2026", playerR: "Sakrem" },
       { id: "ago-2", gameL: "Mewgenics", imgL: IMG_MEWGENICS, imgLPos: "50% 50%", dataL: "10 febbraio 2026", playerL: "Rhaab", sceltaG: "L",
-        gameR: "Bloodstained: The Scarlet Engagement", imgR: IMG_BLOODSTAINED, imgRPos: "50% 50%", imgModalR: IMG_BLOODSTAINED_MODAL, imgModalRPos: "50% 40%", playerR: "Metello" },
+        gameR: "Bloodstained: The Scarlet Engagement", postponedR: true, postponedDateR: "2027", imgR: IMG_BLOODSTAINED, imgRPos: "50% 50%", imgModalR: IMG_BLOODSTAINED_MODAL, imgModalRPos: "50% 40%", playerR: "Metello" },
       { id: "ago-3", gameL: "Gears of War: E-Day", imgL: IMG_GEARS_OF_WAR_EDAY, imgLPos: "50% 50%", playerL: "Renkas", sceltaG: "L",
-        gameR: "Ontos", imgR: IMG_ONTOS, imgRPos: "50% 50%", postponedR: true, playerR: "Payload" },
+        gameR: "Ontos", postponedDateR: "2027", imgR: IMG_ONTOS, imgRPos: "50% 50%", postponedR: true, playerR: "Payload" },
     ]
   },
   {
@@ -1333,7 +1333,7 @@ const MESI = [
       { id: "set-1", gameL: "Control Resonant", imgL: IMG_CONTROL_RESONANT, imgLPos: "47% 30%", playerL: "Payload",
         gameR: "Gallipoli", imgR: IMG_GALLIPOLI, imgRPos: "65% 30%", dataR: "20 agosto 2026", playerR: "Sakrem", sceltaG: "R" },
       { id: "set-2", gameL: "LumenTale: Memories of Trey", imgL: IMG_LUMENTALE, imgLPos: "75% 30%", dataL: "26 maggio 2026", playerL: "Renkas",
-        gameR: "Ananta", imgR: IMG_ANANTA, imgRPos: "50% 25%", postponedR: true, playerR: "Rhaab", sceltaG: "R" },
+        gameR: "Ananta", postponedDateR: "15 gennaio 2027", imgR: IMG_ANANTA, imgRPos: "50% 25%", postponedR: true, playerR: "Rhaab", sceltaG: "R" },
       { id: "set-3", gameL: "Yoshi and the Mysterious Book", imgL: IMG_YOSHI_MYSTERIOUS_BOOK, imgLPos: "55% 50%", dataL: "21 maggio 2026", playerL: "Metello", sceltaG: "L",
         gameR: "Star Wars: Galactic Racer", imgR: IMG_GALACTIC_RACER, imgRPos: "52% 55%", dataR: "6 ottobre 2026", playerR: "Sirian" },
     ]
@@ -1343,10 +1343,10 @@ const MESI = [
     numero: "09",
     matches: [
       { id: "ott-1", gameL: "Ace Combat 8: Wings of Theve", dataL: "2 ottobre 2026", playerL: "Renkas", sceltaG: "L",
-        gameR: "Judas", playerR: "Sakrem" },
-      { id: "ott-2", gameL: "Tomb Raider: Legacy of Atlantis", playerL: "Payload",
+        gameR: "Judas", postponedR: true, postponedDateR: "2027", playerR: "Sakrem" },
+      { id: "ott-2", gameL: "Tomb Raider: Legacy of Atlantis", postponedL: true, postponedDateL: "12 febbraio 2027", playerL: "Payload",
         gameR: "Saros", dataR: "30 aprile 2026", playerR: "Metello", sceltaG: "R" },
-      { id: "ott-3", gameL: "Half-Life 3", playerL: "Rhaab", sceltaG: "L",
+      { id: "ott-3", gameL: "Half-Life 3", postponedL: true, playerL: "Rhaab", sceltaG: "L",
         gameR: "Nioh 3", dataR: "6 febbraio 2026", playerR: "Sirian" },
     ]
   },
@@ -1955,15 +1955,24 @@ async function loadWinners(){
   return draft;
 }
 
+// Se uno dei due giochi e rinviato, di default vince l'altro. Chi lo toglie
+// a mano salva winner: 'none', cosi il default non ritorna.
+function defaultWinner(m){
+  if(!!m.postponedL === !!m.postponedR) return null;
+  return m.postponedL ? 'R' : 'L';
+}
+
 function applyWinners(winners){
   Object.keys(winners).forEach(id => { winnersState[id] = winners[id]; });
   MESI.forEach(mese => {
     (mese.matches || []).forEach(m => {
       const w = winners[m.id];
-      if(!w) return;
-      m.winnerL = w.winner === 'L';
-      m.winnerR = w.winner === 'R';
-      if(w.votes){
+      const def = defaultWinner(m);
+      if(!w && !def) return;
+      const winner = (w && w.winner) || def;
+      m.winnerL = winner === 'L';
+      m.winnerR = winner === 'R';
+      if(w && w.votes){
         if(w.votes.L) m.voteL = w.votes.L;
         if(w.votes.R) m.voteR = w.votes.R;
       }
@@ -2134,7 +2143,7 @@ function declareWinner(m, side, row){
 
   if(isUndo){
     m.winnerL = false; m.winnerR = false;
-    entry.winner = null;
+    entry.winner = defaultWinner(m) ? 'none' : null;
     playWinnerReverse(side === 'L' ? rowL : rowR);
   } else {
     m.winnerL = (side === 'L');
