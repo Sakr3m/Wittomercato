@@ -258,6 +258,35 @@
     filter: brightness(1.15);
   }
 
+  /* ---------- VOTO SULLA SCHEDA ----------
+     Sul lato interno (verso il VS), all'altezza del titolo. round() tiene
+     le misure su multipli di 5px a qualunque larghezza. */
+  .card-score{
+    position: absolute;
+    top: 2.25em;
+    width: 3.7em;
+    height: 1.85em;
+    top: round(2.25em, 5px);
+    width: round(3.7em, 5px);
+    height: round(1.85em, 5px);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family:'Anton', sans-serif;
+    font-size: 1em;
+    line-height: 1;
+    color: #0a0a12;
+    background: #ffb23d;
+    border-radius: 0.35em;
+    box-shadow: 0 0.25em 0.75em rgba(0,0,0,0.5);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .card-score:empty{ display: none; }
+  .slot.left .card-score{ right: 0.875em; right: round(0.875em, 5px); }
+  .slot.right .card-score{ left: 0.875em; left: round(0.875em, 5px); }
+
   /* ---------- POPUP GIOCO ---------- */
   .game-modal-backdrop{
     position: fixed;
@@ -585,7 +614,7 @@
   }
 
   .vote-input{
-    width: 11em;
+    width: 100%;
     background: transparent;
     border: none;
     text-align: center;
@@ -1149,7 +1178,7 @@
       <div class="vote-panel-row" id="votePanelRow">
         <div class="vote-panel-box">
           <div class="vote-panel-label">Voto</div>
-          <input type="text" inputmode="decimal" autocomplete="off" class="vote-input" id="voteInput" maxlength="5" placeholder="0–10" />
+          <input type="text" inputmode="decimal" autocomplete="off" class="vote-input" id="voteInput" maxlength="5" placeholder="0–100" />
         </div>
         <button type="button" class="vote-confirm-btn" id="voteConfirmBtn" title="Conferma voto">✓</button>
       </div>
@@ -1412,6 +1441,7 @@ function buildMatchRow(m, matchesEl){
             ${m.postponedL ? '<span class="postponed-tag">rinviato</span>' : ''}
             ${m.sceltaG === 'L' ? '<span class="choice-g-label">Scelta di G</span>' : ''}
             <div class="game-title">${gameTitleHTML(m.gameLShort || m.gameL, m.gameLUrl)}</div>
+            ${m.postponedL ? '' : `<div class="card-score">${m.voteL || ''}</div>`}
             ${playerRowHTML(m.playerL, 'left-tag', m.winnerL, m.dashDarkL)}
           </div>
         </div>
@@ -1421,6 +1451,7 @@ function buildMatchRow(m, matchesEl){
             ${m.postponedR ? '<span class="postponed-tag">rinviato</span>' : ''}
             ${m.sceltaG === 'R' ? '<span class="choice-g-label">Scelta di G</span>' : ''}
             <div class="game-title">${gameTitleHTML(m.gameRShort || m.gameR, m.gameRUrl)}</div>
+            ${m.postponedR ? '' : `<div class="card-score">${m.voteR || ''}</div>`}
             ${playerRowHTML(m.playerR, 'right-tag', m.winnerR, m.dashDarkR)}
           </div>
           <div class="cover"${coverStyle(m.imgR, m.imgRPos, m.imgRScale)}></div>
@@ -1714,24 +1745,24 @@ window.addEventListener('keydown', (e) => {
    Stesso principio della decretazione vincitore: si scrive nello stato
    in memoria del match, si salva nel medesimo winners.json (tramite il
    Worker), e la vista si
-   aggiorna subito. Il voto va da 0 a 10, al massimo 2 cifre decimali;
-   se la parte intera arriva a 10 non e' piu' possibile aggiungere una
-   virgola (10,1 o 10,12 non devono poter esistere). */
+   aggiorna subito. Il voto va da 0 a 100, al massimo 2 cifre decimali;
+   se la parte intera arriva a 100 non e' piu' possibile aggiungere una
+   virgola (100,1 o 100,12 non devono poter esistere). */
 const voteTriggerBtn = document.getElementById('voteTriggerBtn');
 const votePanelOverlay = document.getElementById('votePanelOverlay');
 const voteInput = document.getElementById('voteInput');
 const voteConfirmBtn = document.getElementById('voteConfirmBtn');
 const voteInfoBtn = document.getElementById('voteInfoBtn');
 const voteInfoPanel = document.getElementById('voteInfoPanel');
-const VOTE_PATTERN = /^(10|[0-9](,[0-9]{1,2})?)$/;
+const VOTE_PATTERN = /^(100|[1-9]?[0-9](,[0-9]{1,2})?)$/;
 
 const VOTE_RULES_HTML = `
   <h4>Come si vota</h4>
   <p>Premi il pulsante <span class="rule-btn-label">★</span> per aprire il pannello di voto.</p>
-  <p>Inserisci un numero da 0 a 10, anche con la virgola (massimo 2 cifre decimali, es. 8,75).</p>
-  <p>Premi il pulsante verde <span class="rule-btn-label">✓</span> per confermare: il voto compare subito nell'apposito spazio del banner, salvato in modo permanente.</p>
+  <p>Inserisci un numero da 0 a 100, anche con la virgola (massimo 2 cifre decimali, es. 87,55).</p>
+  <p>Premi il pulsante verde <span class="rule-btn-label">✓</span> per confermare: il voto compare subito nel banner e sulla scheda del gioco, salvato in modo permanente.</p>
   <p><strong>Cambiare voto:</strong> riapri il pannello con <span class="rule-btn-label">★</span> e conferma un nuovo numero: sostituisce quello precedente.</p>
-  <p><strong>Cancellare il voto:</strong> riapri il pannello, scrivi <span class="rule-btn-label">-</span> al posto del numero e conferma: il riquadro del voto torna invisibile.</p>
+  <p><strong>Cancellare il voto:</strong> riapri il pannello, scrivi <span class="rule-btn-label">-</span> al posto del numero e conferma: il voto sparisce dal banner e dalla scheda.</p>
 `;
 voteInfoPanel.innerHTML = VOTE_RULES_HTML;
 
@@ -1763,19 +1794,27 @@ function sanitizeVoteInput(raw){
   // Il trattino cancella il voto: se e' l'unico carattere digitato, va bene cosi'.
   if(v.trim() === '-') return '-';
 
-  v = v.replace(/[^0-9,]/g, '');
+  // Il punto (tastiere di alcuni telefoni) vale come la virgola.
+  v = v.replace(/\./g, ',').replace(/[^0-9,]/g, '');
   const firstComma = v.indexOf(',');
   if(firstComma !== -1){
     v = v.slice(0, firstComma + 1) + v.slice(firstComma + 1).replace(/,/g, '');
   }
   const commaIdx = v.indexOf(',');
-  let intPart = (commaIdx === -1 ? v : v.slice(0, commaIdx)).slice(0, 2);
+  let intPart = (commaIdx === -1 ? v : v.slice(0, commaIdx)).slice(0, 3);
+  if(intPart.length > 1) intPart = intPart.replace(/^0+(?=\d)/, '');
   let decPart = commaIdx === -1 ? undefined : v.slice(commaIdx + 1).slice(0, 2);
 
   const intNum = intPart === '' ? -1 : parseInt(intPart, 10);
-  if(intNum >= 10) return '10'; // il massimo e' 10 secco, niente decimali oltre
+  if(intNum >= 100) return '100'; // il massimo e' 100 secco, niente decimali oltre
 
   return decPart !== undefined ? intPart + ',' + decPart : intPart;
+}
+
+function updateCardScore(matchId, side, val){
+  const slot = side === 'L' ? '.slot.left' : '.slot.right';
+  const el = document.querySelector(`.match[data-match-id="${matchId}"] ${slot} .card-score`);
+  if(el) el.textContent = val || '';
 }
 
 function openVotePanel(){
@@ -1826,12 +1865,13 @@ voteConfirmBtn.addEventListener('click', () => {
 
     gameModalScoreValue.textContent = '';
     gameModalScore.classList.remove('visible');
+    updateCardScore(currentVoteMatch.id, currentVoteSide, '');
     closeVotePanel();
     return;
   }
 
   if(!VOTE_PATTERN.test(val)){
-    showAdminToast('Inserisci un voto valido, da 0 a 10 (massimo 2 decimali), oppure "-" per cancellare.');
+    showAdminToast('Inserisci un voto valido, da 0 a 100 (massimo 2 decimali), oppure "-" per cancellare.');
     return;
   }
 
@@ -1845,6 +1885,7 @@ voteConfirmBtn.addEventListener('click', () => {
 
   gameModalScoreValue.textContent = val;
   gameModalScore.classList.add('visible');
+  updateCardScore(currentVoteMatch.id, currentVoteSide, val);
   closeVotePanel();
 });
 
