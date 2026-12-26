@@ -1984,11 +1984,15 @@ const winnersState = {};
 
 async function loadWinners(){
   let remote = null;
-  try{
-    const res = await fetch('winners.json', { cache: 'no-store' });
-    if(res.ok) remote = await res.json();
-  }catch(e){
-    console.warn('winners.json non raggiungibile (probabile apertura locale via file://): uso solo i dati incorporati nell\'HTML.', e);
+  // Prima il Worker (dato aggiornato all'istante), poi il file pubblicato da
+  // GitHub Pages, che resta indietro di circa un minuto dopo un salvataggio.
+  for(const url of [SYNC_WORKER_URL, 'winners.json']){
+    try{
+      const res = await fetch(url, { cache: 'no-store' });
+      if(res.ok){ remote = await res.json(); break; }
+    }catch(e){
+      console.warn(url + ' non raggiungibile.', e);
+    }
   }
 
   if(remote){
